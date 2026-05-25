@@ -1,0 +1,124 @@
+/* ============================================
+   MascotaCard Styles
+   Renombrado de .pet-card → .mascota-card
+   para reflejar la identidad del componente.
+   ============================================ */
+
+.mascota-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: default;
+
+  animation: fadeInUp 0.5s ease both;
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.mascota-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Colored top accent strip ── */
+.mascota-card__strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--border-color);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* ── PERDIDA variant ── */
+.mascota-card--lost {
+  border-color: var(--color-lost-border);
+  background: linear-gradient(135deg, var(--bg-card) 60%, rgba(255, 71, 87, 0.04));
+}
+
+.mascota-card--lost .mascota-card__strip {
+  background: linear-gradient(90deg, var(--color-lost), #FF8596);
+}
+
+.mascota-card--lost:hover {
+  box-shadow: 0 8px 30px rgba(255, 71, 87, 0.2), var(--shadow-sm);
+}
+
+/* ── ENCONTRADA variant ── */
+.mascota-card--found {
+  border-color: var(--color-found-border);
+  background: linear-gradient(135deg, var(--bg-card) 60%, rgba(46, 213, 115, 0.04));
+}
+
+.mascota-card--found .mascota-card__strip {
+  background: linear-gradient(90deg, var(--color-found), #70F5AA);
+}
+
+.mascota-card--found:hover {
+  box-shadow: 0 8px 30px rgba(46, 213, 115, 0.2), var(--shadow-sm);
+}
+
+/* ── Header row ── */
+.mascota-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mascota-card__emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3));
+}
+
+/* ── Pet details ── */
+.mascota-card__name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.mascota-card__species {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+/* ── GPS location chip ── */
+.mascota-card__location {
+  margin-top: var(--space-1);
+}
+
+.location-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 10px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-family: 'Courier New', monospace;
+}
+
+/* ── Report date ── */
+.mascota-card__date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: auto;
+}

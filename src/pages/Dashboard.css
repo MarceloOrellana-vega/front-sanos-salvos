@@ -1,0 +1,534 @@
+/* ============================================
+   Dashboard Page Styles  (src/pages/)
+   Solo estilos de la página y sus sub-componentes
+   de estado (spinner, skeleton, error, perfil).
+   Los estilos de la tarjeta viven en MascotaCard.css
+   ============================================ */
+
+/* ── Page wrapper ── */
+.dashboard {
+  min-height: calc(100vh - var(--navbar-height));
+  padding: var(--space-8) var(--space-6);
+}
+
+.dashboard__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* ── Page Header ── */
+.dashboard__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  animation: fadeInUp 0.4s ease both;
+}
+
+.dashboard__title {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.dashboard__title-accent {
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dashboard__subtitle {
+  margin-top: var(--space-1);
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+/* ── Summary Chips ── */
+.dashboard__summary-chips {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.summary-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  min-width: 70px;
+  gap: 2px;
+}
+
+.summary-chip--lost  { border-color: var(--color-lost-border);  }
+.summary-chip--found { border-color: var(--color-found-border); }
+
+.summary-chip__count {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.summary-chip--lost  .summary-chip__count { color: var(--color-lost);  }
+.summary-chip--found .summary-chip__count { color: var(--color-found); }
+.summary-chip--total .summary-chip__count { color: var(--color-primary-light); }
+
+.summary-chip__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* ── Two-column body layout ── */
+.dashboard__body {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* ── User Profile Card (Sidebar) ── */
+.profile-card {
+  position: sticky;
+  top: calc(var(--navbar-height) + var(--space-6));
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  animation: fadeInUp 0.4s ease 0.1s both;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.profile-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-glow), var(--shadow-card);
+}
+
+.profile-card__glow {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108, 99, 255, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.profile-card__avatar {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(108, 99, 255, 0.45);
+  flex-shrink: 0;
+}
+
+.profile-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.profile-card__name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.profile-card__role { font-size: 0.75rem; }
+
+.profile-card__email {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+/* ── Badge variants (roles) ── */
+.badge-admin {
+  background: rgba(255, 215, 0, 0.14);
+  color: #FFD700;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.badge-mod {
+  background: rgba(0, 206, 201, 0.14);
+  color: #00CEC9;
+  border: 1px solid rgba(0, 206, 201, 0.3);
+}
+
+/* ── Profile stats ── */
+.profile-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  gap: var(--space-1);
+}
+
+.profile-stat {
+  padding: var(--space-3) var(--space-2);
+  background: var(--bg-glass);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.profile-stat--lost  { border-color: var(--color-lost-border);  }
+.profile-stat--found { border-color: var(--color-found-border); }
+
+.profile-stat__value {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.profile-stat--lost  .profile-stat__value { color: var(--color-lost);  }
+.profile-stat--found .profile-stat__value { color: var(--color-found); }
+
+.profile-stat__label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* ── Pets Grid ── */
+.pets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5);
+}
+
+/* ── Skeleton Loading ── */
+.mascota-card--skeleton { pointer-events: none; }
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.09) 37%,
+    rgba(255,255,255,0.04) 63%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton--badge      { width: 80px;  height: 22px; border-radius: var(--radius-full); }
+.skeleton--title      { width: 60%;   height: 20px; margin-top: var(--space-2); }
+.skeleton--line       { width: 100%;  height: 14px; }
+.skeleton--line-short { width: 70%; }
+.skeleton--chips      { width: 120px; height: 22px; border-radius: var(--radius-full); margin-top: var(--space-1); }
+
+/* ── State containers (Loading / Error) ── */
+.state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--space-16) var(--space-6) var(--space-12);
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.spinner {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin-bottom: var(--space-2);
+}
+
+.spinner__ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgba(108, 99, 255, 0.15);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.spinner__paw {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  animation: pulse 1.8s ease infinite;
+}
+
+.state-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.state-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 360px;
+}
+
+.error-icon {
+  font-size: 3rem;
+  filter: drop-shadow(0 0 10px rgba(255, 71, 87, 0.4));
+}
+
+.btn-retry {
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  border: none;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(108, 99, 255, 0.4);
+}
+
+.btn-retry:hover  { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(108, 99, 255, 0.55); }
+.btn-retry:active { transform: translateY(0); }
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 900px;
+  margin-top: var(--space-8);
+  opacity: 0.6;
+}
+
+/* ── Empty state ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-16) var(--space-6);
+  text-align: center;
+}
+
+.empty-state__icon  { font-size: 3.5rem; filter: drop-shadow(0 0 12px rgba(108,99,255,0.3)); }
+.empty-state__title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--text-primary); }
+.empty-state__msg   { font-size: 0.9rem; color: var(--text-muted); max-width: 320px; }
+
+/* ── Panel de Control Veterinario (Clinic View) ── */
+.dashboard__vet-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  animation: fadeInUp 0.4s ease both;
+}
+
+.vet-panel__section-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+  position: relative;
+  display: inline-block;
+}
+
+/* Quick Actions */
+.vet-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-5);
+}
+
+.vet-action-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.vet-action-card:hover {
+  transform: translateY(-4px);
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-glow);
+}
+
+.vet-action-card:active {
+  transform: translateY(-1px);
+}
+
+.vet-action-card__icon {
+  font-size: 2.2rem;
+  background: rgba(108, 99, 255, 0.1);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-primary-light);
+  transition: transform var(--transition-normal);
+}
+
+.vet-action-card:hover .vet-action-card__icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.vet-action-card__title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.vet-action-card__desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Global reports table */
+.vet-table-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.vet-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.vet-table th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.vet-table td {
+  padding: var(--space-4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.vet-table tr:last-child td {
+  border-bottom: none;
+}
+
+.vet-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.vet-pet-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.vet-pet-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.vet-pet-name {
+  font-weight: 600;
+}
+
+.vet-pet-species {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.vet-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .dashboard__body {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    position: static;
+    flex-direction: row;
+    text-align: left;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .profile-card__info  { align-items: flex-start; }
+  .profile-card__stats { width: 100%; }
+  .profile-card__glow  { display: none; }
+}
+
+@media (max-width: 600px) {
+  .dashboard { padding: var(--space-5) var(--space-4); }
+
+  .dashboard__summary-chips { width: 100%; }
+
+  .summary-chip {
+    flex: 1;
+    min-width: unset;
+  }
+
+  .pets-grid { grid-template-columns: 1fr; }
+}
